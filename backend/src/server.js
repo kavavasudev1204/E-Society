@@ -76,7 +76,21 @@ app.use('/api/dashboard', require('./routes/dashboardRoutes'));
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'eSociety API is running 🚀', timestamp: new Date() });
 });
+app.get('/create-test-user', async (req, res) => {
+  const User = require('./models/User');
 
+  const user = await User.create({
+    name: 'Admin',
+    email: 'admin@esociety.com',
+    password: '123456',
+    role: 'admin',
+    phone: '9999999999',
+    flatNumber: 'A101',
+    block: 'A'
+  });
+
+  res.json(user);
+});
 // ===== 404 Handler =====
 app.use('*', (req, res) => {
   res.status(404).json({ success: false, message: `Route ${req.originalUrl} not found` });
